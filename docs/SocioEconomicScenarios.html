@@ -179,10 +179,10 @@ window.Quarto = {
   <li><a href="#implementing-socio-economic-scenarios-in-flbeia---north-sea" id="toc-implementing-socio-economic-scenarios-in-flbeia---north-sea" class="nav-link" data-scroll-target="#implementing-socio-economic-scenarios-in-flbeia---north-sea">Implementing socio-economic scenarios in FLBEIA - North Sea</a>
   <ul>
   <li><a href="#introduction-1" id="toc-introduction-1" class="nav-link" data-scroll-target="#introduction-1">Introduction</a></li>
-  <li><a href="#purpose" id="toc-purpose" class="nav-link" data-scroll-target="#purpose">Purpose</a></li>
-  <li><a href="#inputs-required-files" id="toc-inputs-required-files" class="nav-link" data-scroll-target="#inputs-required-files">Inputs &amp; Required Files</a></li>
-  <li><a href="#step-1build-economic-multipliers-01_prepare_projcosts.r" id="toc-step-1build-economic-multipliers-01_prepare_projcosts.r" class="nav-link" data-scroll-target="#step-1build-economic-multipliers-01_prepare_projcosts.r">Step 1:Build Economic Multipliers (01_prepare_projCosts.R)</a></li>
-  <li><a href="#step-2-modify-flbeia-runs-to-incorporate-economic-projections-02_add_economic_data_to_flbeia_simulations.r" id="toc-step-2-modify-flbeia-runs-to-incorporate-economic-projections-02_add_economic_data_to_flbeia_simulations.r" class="nav-link" data-scroll-target="#step-2-modify-flbeia-runs-to-incorporate-economic-projections-02_add_economic_data_to_flbeia_simulations.r">Step 2: Modify FLBEIA runs to incorporate economic projections (02_Add_Economic_data_to_FLBEIA_simulations.R)</a></li>
+  <li><a href="#purpose" id="toc-purpose" class="nav-link" data-scroll-target="#purpose">1. Purpose</a></li>
+  <li><a href="#inputs-required-files" id="toc-inputs-required-files" class="nav-link" data-scroll-target="#inputs-required-files">2. Inputs &amp; Required Files</a></li>
+  <li><a href="#step-1-build-economic-multipliers-01_prepare_projcosts.r" id="toc-step-1-build-economic-multipliers-01_prepare_projcosts.r" class="nav-link" data-scroll-target="#step-1-build-economic-multipliers-01_prepare_projcosts.r">Step 1 — Build Economic Multipliers (01_prepare_projCosts.R)</a></li>
+  <li><a href="#step-2-modify-flbeia-runs-to-incorporate-economic-projections-02_add_economic_data_to_flbeia_simulations.r" id="toc-step-2-modify-flbeia-runs-to-incorporate-economic-projections-02_add_economic_data_to_flbeia_simulations.r" class="nav-link" data-scroll-target="#step-2-modify-flbeia-runs-to-incorporate-economic-projections-02_add_economic_data_to_flbeia_simulations.r">Step 2 — Modify FLBEIA runs to incorporate economic projections (02_Add_Economic_data_to_FLBEIA_simulations.R)</a></li>
   <li><a href="#results-graphics-from-relecon.rdata" id="toc-results-graphics-from-relecon.rdata" class="nav-link" data-scroll-target="#results-graphics-from-relecon.rdata">Results — graphics (from relEcon.Rdata)</a></li>
   </ul></li>
   <li><a href="#implementing-socio-economic-scenarios-in-bemtool---adriatic-and-western-ionian-sea" id="toc-implementing-socio-economic-scenarios-in-bemtool---adriatic-and-western-ionian-sea" class="nav-link" data-scroll-target="#implementing-socio-economic-scenarios-in-bemtool---adriatic-and-western-ionian-sea">Implementing socio-economic scenarios in BEMTOOL - Adriatic and western Ionian Sea</a>
@@ -227,7 +227,7 @@ window.Quarto = {
 
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>Compiled on 09/09/2025, 14:58</code></pre>
+<pre><code>Compiled on 11/09/2025, 09:35</code></pre>
 </div>
 </div>
 <!-- Logo in the title -->
@@ -283,14 +283,14 @@ document.addEventListener("DOMContentLoaded", function(){
 <p>Four socio-economic scenarios, adapted from the CERES project (https://ceresproject.eu/), were explored:</p>
 <ul>
 <li><p><strong>Global Sustainability (GS) (RCP4.5, SSP1):</strong> global sustainability is prioritized, aiming to limit climate change to the lower RCP4.5 target while striving to promote welfare by balancing economic, social, and environmental considerations, supported by strong trans-boundary cooperation. Key factors such as a smaller global population, improved fish stock management, cheaper sources of fish meal and oil for aquaculture, and increased competition between farmed and wild fish contribute to a more moderate rise in fish prices compared to other scenarios.</p></li>
-<li><p><strong>National Enterprise (NE) (RCP8.5, SSP3):</strong> governments prioritize national interests, focusing on maximizing welfare and employment within the fishing industry, but with reduced trans-national cooperation. Fish prices remain high to support national wellbeing and due to an increase in per capita consumption. Global warming is expected to follow the RCP8.5 trajectory, driven by limited technological innovation and a heavy reliance on fossil fuels, resulting in a significant rise in fuel prices.</p></li>
-<li><p><strong>Local Stewardship (LS) (RCP4.5, SSP2):</strong> this scenario envisions a path where sustainability is pursued through small-scale regional efforts, emphasizing equity, social inclusion, and democratic values.</p></li>
+<li><p><strong>National Enterprise (NE) (RCP8.5, SSP3):</strong> governments prioritize national interests, focusing on maximizing welfare and employment within the fishing industry, but with reduced trans-national cooperation. Fish prices remain high to support national well-being and due to an increase in per capita consumption. Global warming is expected to follow the RCP8.5 trajectory, driven by limited technological innovation and a heavy reliance on fossil fuels, resulting in a significant rise in fuel prices.</p></li>
+<li><p><strong>Local Stewardship (LS) (RCP4.5, SSP2):</strong> this scenario envisions a path where sustainability is pursued through small-scale regional efforts, emphasizing equity, social inclusion, and democratic values. Global warming is expected to follow the milder RCP4.5 warming, with relatively high rate of fish price increase but lower fuel price increase than the ‘National Enterprise’ scenario.</p></li>
 <li><p><strong>World Markets (WM) (RCP8.5, SSP5):</strong> this scenario is defined by strong demand for affordable seafood (with a moderate rise in fish prices), increased technological innovation driven by global competition, lower taxes, and a robust private sector. While global warming follows the RCP8.5 pathway, the increase in fuel prices is slower than in the “National Enterprise” scenario, due to greater technological advancements.</p></li>
 </ul>
 <p>These scenarios combined different pathways of climate change (RCP4.5 and RCP8.5) with varying trajectories for fish and fuel prices, reflecting political, economic, social, and technological factors influencing the fisheries sector.</p>
 <p align="center">
-</p><p><img src="ceres.png" width="70%"></p>
-<p></p>
+<img src="ceres.png" width="70%">
+</p>
 <div style="text-align:center; font-weight:300; margin-bottom:0.5rem;">
 <p>Figure 1 - Socio-political scenarios elaborated for European fisheries in CERES project <a href="https://doi.org/10.25592/uhhfdm.803">Peck et al., (2020)</a></p>
 </div>
@@ -361,7 +361,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>i1  <span class="ot">&lt;-</span> yrs[<span class="st">'proj.yr'</span>] <span class="sc">-</span> yrs[<span class="st">'first.yr'</span>] <span class="sc">+</span> <span class="dv">1</span>  <span class="co"># position of first projection yr in objects</span></span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>i2  <span class="ot">&lt;-</span> yrs[<span class="st">'last.yr'</span>] <span class="sc">-</span> yrs[<span class="st">'first.yr'</span>] <span class="sc">+</span> <span class="dv">1</span>  <span class="co"># position of last yr in objects</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>As a first step, we need to define tables with annual change rates in fish and fuel prices, following the scenarios described above.</p>
+<p>The first step is to define the tables with annual change rates in fish and fuel prices, following the scenarios described above.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ----- annual increase rate of Fish prices</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fish_price <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="cn">NA</span>, <span class="at">nrow=</span><span class="dv">1</span>, <span class="at">ncol=</span><span class="dv">4</span>)</span>
@@ -384,7 +384,7 @@ document.addEventListener("DOMContentLoaded", function(){
 0.0259 0.0280 0.0259 0.0261 </code></pre>
 </div>
 </div>
-<p>Then we need to specify the fraction of Variable costs corresponding to the fuel costs by fleet-metier combination. This is case study specific.</p>
+<p>Then, the fraction of Variable costs corresponding to the fuel costs by fleet-metier combination have to be defined. This is case study specific.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fuelcost_fr        <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="cn">NA</span>, <span class="at">nrow=</span><span class="dv">1</span>, <span class="at">ncol=</span><span class="dv">1</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>fuelcost_fr        <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>)       <span class="co"># fraction of variable costs that is due to fuel costs per metier</span></span>
@@ -408,7 +408,7 @@ document.addEventListener("DOMContentLoaded", function(){
  0.5  0.3  0.4 </code></pre>
 </div>
 </div>
-<p>The next step is to modify the fish prices in the fleets object before running FLBEIA. In the following example, fish prices are changed according to ‘WM’ scenario.</p>
+<p>The next step is the modificaton of fish prices in the fleets object before calling FLBEIA. In the following example, fish prices are changed according to ‘WM’ scenario.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># FISH PRICE</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -468,7 +468,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co"># oneFl[["fl1"]]@metiers[["met2"]]@vcost[, i1:i2, , , ] &lt;- oneFl[["fl1"]]@metiers[["met2"]]@vcost[, i1:i2, , , ]*vcost_m[,'met2'] </span></span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ...</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>Finally, we need just to run the FLBEIA model for WM scenario:</p>
+<p>Finally, the FLBEIA model can be called for the WM scenario:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>WM <span class="ot">&lt;-</span> <span class="fu">FLBEIA</span>(<span class="at">biols =</span> oneBio,</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>              <span class="at">SRs =</span> oneSR,      </span>
@@ -485,7 +485,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>              <span class="at">assess.ctrl =</span> oneAssC, </span>
 <span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>              <span class="at">advice.ctrl =</span> oneAdvC) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>Same example of graphical output as can be extracted by the WM object follow:</p>
+<p>Examples of graphical output that can be extracted by the WM object follow:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>stk <span class="ot">&lt;-</span> <span class="fu">names</span>(WM<span class="sc">$</span>biols)[<span class="dv">1</span>]</span>
@@ -510,7 +510,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </div>
 </div>
-<p>Here we have to estimate the revenues starting from the price per kg and the landing in weight:</p>
+<p>Below, the revenues are estimated from the price per kg and the landing in weight:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(FLCore)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
@@ -605,7 +605,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <span id="cb17-91"><a href="#cb17-91" aria-hidden="true" tabindex="-1"></a>            <span class="at">profit_hi   =</span> <span class="cf">if</span>(<span class="fu">all</span>(<span class="fu">is.na</span>(profit))) <span class="cn">NA_real_</span> <span class="cf">else</span> <span class="fu">quantile</span>(profit, <span class="fl">0.90</span>, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
 <span id="cb17-92"><a href="#cb17-92" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups=</span><span class="st">"drop"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>Some plots at different levels of detail (e.g.&nbsp;metier, fleet) follow:</p>
+<p>Plots at different levels of detail (e.g.&nbsp;metier, fleet) follow:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(eco_summ,</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">as.numeric</span>(<span class="fu">as.character</span>(year)),</span>
@@ -693,13 +693,13 @@ Figure&nbsp;1: Example plots.
 <h2 class="anchored" data-anchor-id="implementing-socio-economic-scenarios-in-flbeia---north-sea">Implementing socio-economic scenarios in FLBEIA - North Sea</h2>
 <section id="introduction-1" class="level3">
 <h3 class="anchored" data-anchor-id="introduction-1">Introduction</h3>
-<p>The mixed fisheries model of the North Sea is defined using the procedure of WGMIXFISH-Advice 2021 and 2022. The modelling framework is FLBEIA (Garcia et al., 2017), and includes 46 fleets (152 total métiers) and 20 stocks for the North Sea mixed fisheries. Stock dynamics are either age-based (COD-NS, HAD, PLE-EC, PLE-NS, POK, SOL-NS, SOL-EC, TUR, WHG-NS, WIT), or fixed (NEP6, NEP7, NEP8, NEP9, NEP5, NEP10, NEP32, NEP33, NEP34, NEPOTH-NS) and differ whether they are actively managed via a TAC advice or, in some cases, considered as bycatch stocks. For this case study please refer to <a href="https://doi.org/10.1111/fme.12629">Kuehn et al. (2023)</a>, Deliverables 2.3 <a href="https://data.dtu.dk/articles/online_resource/SEAwise_report_on_Carbon_footprint_economic_and_social_impacts_of_revised_management_strategies/28079393">SEAwise report on carbon footprint, economic and social impacts</a> and 2.4 <a href="https://data.dtu.dk/articles/online_resource/SEAwise_Report_on_Carbon_footprint_economic_and_social_impacts_of_revised_management_strategies_in_a_changing_climate_based_on_information_from_full_MSEs/29194667">SEAwise report on carbon footprint and impacts in a changing climate</a>).</p>
+<p>The mixed fisheries model of the North Sea is defined using the procedure of WGMIXFISH-Advice 2021 and 2022. The modelling framework is FLBEIA (Garcia et al., 2017), and includes 46 fleets (152 total métiers) and 20 stocks for the North Sea mixed fisheries. Stock dynamics are either age-based (COD-NS, HAD, PLE-EC, PLE-NS, POK, SOL-NS, SOL-EC, TUR, WHG-NS, WIT), or fixed (NEP6, NEP7, NEP8, NEP9, NEP5, NEP10, NEP32, NEP33, NEP34, NEPOTH-NS) and differ whether they are actively managed via a TAC advice or, in some cases, considered as bycatch stocks. For this case study please refer to <a href="https://doi.org/10.1111/fme.12629">Kuehn et al.&nbsp;(2023)</a>, Deliverables 2.3 <a href="https://data.dtu.dk/articles/online_resource/SEAwise_report_on_Carbon_footprint_economic_and_social_impacts_of_revised_management_strategies/28079393">SEAwise report on carbon footprint, economic and social impacts</a> and 2.4 <a href="https://data.dtu.dk/articles/online_resource/SEAwise_Report_on_Carbon_footprint_economic_and_social_impacts_of_revised_management_strategies_in_a_changing_climate_based_on_information_from_full_MSEs/29194667">SEAwise report on carbon footprint and impacts in a changing climate</a>).</p>
 <p align="center">
-</p><p><img src="North_Sea_map-en.png" width="40%"></p>
-<p></p>
+<img src="North_Sea_map-en.png" width="40%">
+</p>
 </section>
 <section id="purpose" class="level3">
-<h3 class="anchored" data-anchor-id="purpose">Purpose</h3>
+<h3 class="anchored" data-anchor-id="purpose">1. Purpose</h3>
 <p>This chapter outlines how to:</p>
 <ol type="1">
 <li>build projected multipliers for costs and prices (script <strong>01_prepare_projCosts.R</strong>), and<br>
@@ -715,7 +715,7 @@ to produce <em>EMSRR economic projections</em> for the North Sea — without emb
 <p>In the following we just want to go through the main-steps with you, highlighting how to add additional information originating from economic projections to FLBEIA output. The way we do it here, is simply post-processing of available FLBEIA simulations.</p>
 </section>
 <section id="inputs-required-files" class="level3">
-<h3 class="anchored" data-anchor-id="inputs-required-files">Inputs &amp; Required Files</h3>
+<h3 class="anchored" data-anchor-id="inputs-required-files">2. Inputs &amp; Required Files</h3>
 <ul>
 <li><code>output/fleets.Rdata</code> (base fleets object for FLBEIA).</li>
 <li><code>growthRate.csv</code> (annual % growth by country; first column <code>country</code>, following columns = years).</li>
@@ -725,8 +725,8 @@ to produce <em>EMSRR economic projections</em> for the North Sea — without emb
 <li>For script 0.2: directory <code>output/multi_econ/EMSRR/</code> containing multi-iteration files (<code>SR.ensembles*</code>) for the relevant climate scenarios.</li>
 </ul>
 </section>
-<section id="step-1build-economic-multipliers-01_prepare_projcosts.r" class="level3">
-<h3 class="anchored" data-anchor-id="step-1build-economic-multipliers-01_prepare_projcosts.r">Step 1:Build Economic Multipliers (01_prepare_projCosts.R)</h3>
+<section id="step-1-build-economic-multipliers-01_prepare_projcosts.r" class="level3">
+<h3 class="anchored" data-anchor-id="step-1-build-economic-multipliers-01_prepare_projcosts.r">Step 1 — Build Economic Multipliers (01_prepare_projCosts.R)</h3>
 <p>This script prepares the economic multipliers for each fleet and metier separately. What it does:</p>
 <ol type="1">
 <li>Loads out fleet-definition <code>fleets</code> (output/fleets.Rdata), sets yrMax = 2100, and set a reference year yrRef = 2018.</li>
@@ -743,15 +743,12 @@ to produce <em>EMSRR economic projections</em> for the North Sea — without emb
 <p>Output: output/relEcon.Rdata with columns: fleet, metier, scen, year, relVcost, relFcost, relPrice.</p>
 </section>
 <section id="step-2-modify-flbeia-runs-to-incorporate-economic-projections-02_add_economic_data_to_flbeia_simulations.r" class="level3">
-<h3 class="anchored" data-anchor-id="step-2-modify-flbeia-runs-to-incorporate-economic-projections-02_add_economic_data_to_flbeia_simulations.r">Step 2: Modify FLBEIA runs to incorporate economic projections (02_Add_Economic_data_to_FLBEIA_simulations.R)</h3>
+<h3 class="anchored" data-anchor-id="step-2-modify-flbeia-runs-to-incorporate-economic-projections-02_add_economic_data_to_flbeia_simulations.r">Step 2 — Modify FLBEIA runs to incorporate economic projections (02_Add_Economic_data_to_FLBEIA_simulations.R)</h3>
 <p>Now that we have a lookup table with our fleet/métier-specific rates for fixed costs, variable costs and fish prices, we add those scenario-specific rates to the FLBEIA output e.g.&nbsp;one iteration of a stochastic scenario projection.</p>
 <p>What it does:</p>
 <ol type="1">
 <li>Cleans environment, load FLR-packages and helper-functions.</li>
-<li>Define the time horizon: first.yr = 2014, proj.yr = 2019, last.yr =
-<ol start="2060" type="1">
-<li></li>
-</ol></li>
+<li>Define the time horizon: first.yr = 2014, proj.yr = 2019, last.yr = 2060.</li>
 <li>Load the output/relEcon.Rdata; harmonise scenario labels (e.g., RCP6.0 → RCP4.5).</li>
 <li>Selects economic scenarios consistent with climate scenarios (RCP4.5, RCP8.5).</li>
 <li>For each economic scenario and HCR (e.g., FmsyH):</li>
@@ -834,8 +831,8 @@ to produce <em>EMSRR economic projections</em> for the North Sea — without emb
 </div>
 <p>An example of outcome from Deliverable 2.4 is reported below:</p>
 <p align="center">
-</p><p><img src="Immage_NorthSea.png" width="70%"></p>
-<p></p>
+<img src="Immage_NorthSea.png" width="70%">
+</p>
 </section>
 </section>
 <section id="implementing-socio-economic-scenarios-in-bemtool---adriatic-and-western-ionian-sea" class="level2">
@@ -843,10 +840,10 @@ to produce <em>EMSRR economic projections</em> for the North Sea — without emb
 <p>This chapter summarises the main steps to implement the socio-economic scenarios in BEMTOOL model.</p>
 <section id="introduction-2" class="level3">
 <h3 class="anchored" data-anchor-id="introduction-2">Introduction</h3>
-<p>BEMTOOL is a bio-economic multi-fleet and multiple stocks simulation model (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0308597X1400298X">Rossetto et al. (2015)</a> and <a href="https://cdnsciencepub.com/doi/10.1139/cjfas-2024-0382">Bitetto et al.(2025)</a>) and it has been applied in SEAwise to model the demersal fisheries in Adriatic and wester Ionian Sea. BEMTOOL model includes 24 fleet segments, that which encompass both active and passive gears targeting demersal resources, and covers the dynamics of 10 key target stocks: European hake in GSAs 17-18, European hake in GSA 19, Red mullet in GSAs 17-18, Red mullet in GSA 19, Deep-water rose shrimp in GSAs 17-18-19, Common sole in GSA 17, Norway lobster in GSA 17, Norway lobster in GSA 18, giant red shrimp in GSAs 18-19 and blue and red shrimp in GSAs 18-19. More detailes can be found in Deliverables 2.3 <a href="https://data.dtu.dk/articles/online_resource/SEAwise_report_on_Carbon_footprint_economic_and_social_impacts_of_revised_management_strategies/28079393">SEAwise report on carbon footprint, economic and social impacts</a> and 2.4 <a href="https://data.dtu.dk/articles/online_resource/SEAwise_Report_on_Carbon_footprint_economic_and_social_impacts_of_revised_management_strategies_in_a_changing_climate_based_on_information_from_full_MSEs/29194667">SEAwise report on carbon footprint and impacts in a changing climate</a>).</p>
+<p>BEMTOOL is a bio-economic multi-fleet and multiple stocks simulation model (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0308597X1400298X">Rossetto et al.&nbsp;(2015)</a> and <a href="https://cdnsciencepub.com/doi/10.1139/cjfas-2024-0382">Bitetto et al.(2025)</a>) and it has been applied in SEAwise to model the demersal fisheries in Adriatic and wester Ionian Sea. BEMTOOL model includes 24 fleet segments, that which encompass both active and passive gears targeting demersal resources, and covers the dynamics of 10 key target stocks: European hake in GSAs 17-18, European hake in GSA 19, Red mullet in GSAs 17-18, Red mullet in GSA 19, Deep-water rose shrimp in GSAs 17-18-19, Common sole in GSA 17, Norway lobster in GSA 17, Norway lobster in GSA 18, giant red shrimp in GSAs 18-19 and blue and red shrimp in GSAs 18-19. More detailes can be found in Deliverables 2.3 <a href="https://data.dtu.dk/articles/online_resource/SEAwise_report_on_Carbon_footprint_economic_and_social_impacts_of_revised_management_strategies/28079393">SEAwise report on carbon footprint, economic and social impacts</a> and 2.4 <a href="https://data.dtu.dk/articles/online_resource/SEAwise_Report_on_Carbon_footprint_economic_and_social_impacts_of_revised_management_strategies_in_a_changing_climate_based_on_information_from_full_MSEs/29194667">SEAwise report on carbon footprint and impacts in a changing climate</a>).</p>
 <p align="center">
-</p><p><img src="map.png" width="60%"></p>
-<p></p>
+<img src="map.png" width="60%">
+</p>
 </section>
 <section id="steps-to-run-socio-economic-scenarios" class="level3">
 <h3 class="anchored" data-anchor-id="steps-to-run-socio-economic-scenarios">Steps to run socio-economic scenarios</h3>
@@ -939,8 +936,8 @@ to produce <em>EMSRR economic projections</em> for the North Sea — without emb
 <li>Re-estimate socio-economic indicators (e.g.&nbsp;GVA, wages, etc…) with updated fuel and fish price. An example of outcome from Deliverable 2.4 is reported below:</li>
 </ol>
 <p align="center">
-</p><p><img src="Socio-eco.jpg" width="70%"></p>
-<p></p>
+<img src="Socio-eco.jpg" width="70%">
+</p>
 
 
 </section>
